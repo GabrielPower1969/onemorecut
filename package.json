@@ -1,0 +1,25 @@
+{
+  "name": "onemorecut",
+  "version": "0.1.0",
+  "description": "A broadcast-style theme for vertical talking-head films in Remotion, plus the editing skill that goes with it.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sample": "sh scripts/make-sample.sh",
+    "studio": "remotion studio demo/src/index.ts --public-dir=demo/public",
+    "preview": "remotion render demo/src/index.ts Demo out/demo-preview.mp4 --public-dir=demo/public --scale=0.5 --crf=28",
+    "render": "remotion render demo/src/index.ts Demo out/demo.mp4 --public-dir=demo/public",
+    "check": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "remotion": "4.0.543",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}

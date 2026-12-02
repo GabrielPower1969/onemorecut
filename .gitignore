@@ -1,0 +1,5 @@
+node_modules
+out/
+demo/public/*
+!demo/public/.gitkeep
+.DS_Store

@@ -1,0 +1,7 @@
+services:
+  render:
+    build: .
+    user: "${OMC_UID:-1000}:${OMC_GID:-1000}"
+    volumes:
+      - ./out:/app/out
+      - ./demo/public:/app/demo/public
