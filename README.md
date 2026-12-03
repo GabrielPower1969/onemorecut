@@ -1,5 +1,7 @@
 # onemorecut
 
+> 第一次用？中文一步一步教程：[docs/QUICKSTART.zh.md](docs/QUICKSTART.zh.md)
+
 A broadcast-style theme for **vertical talking-head films** made with [Remotion](https://www.remotion.dev),
 plus the editing playbook (a Claude Code skill) that goes with it.
 
