@@ -31,7 +31,9 @@ Colours live in `theme/tokens.ts`: one brand colour and one accent. Change them 
 
 ## Run the demo
 
-Needs Node 18+ and ffmpeg.
+Easiest: open the folder in Claude Code or Codex and say "read AGENTS.md and set me up". Or run `bash scripts/setup.sh` yourself — it installs Node 18+ and ffmpeg if missing, then renders the demo.
+
+Manual: needs Node 18+ and ffmpeg.
 
 ```bash
 npm install

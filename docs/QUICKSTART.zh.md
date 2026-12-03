@@ -8,19 +8,19 @@ flowchart LR
   D --> E[5 交给 Claude 剪] --> F[6 看小样] --> G[7 挑封面] --> H[8 发布]
 ```
 
-## 1. 装好工具（只做一次，约 20 分钟）
-- 装 [Node.js](https://nodejs.org)（选 LTS）和 [ffmpeg](https://ffmpeg.org/download.html)（Mac：`brew install ffmpeg`）。
-- 装 [Claude Code](https://claude.com/claude-code)。
-- 检查：在终端里输入 `node -v` 和 `ffmpeg -version`，都有版本号就行。
+## 1. 装 Claude Code 或 Codex（只做一次）
+- 装 [Claude Code](https://claude.com/claude-code) 或 OpenAI 的 Codex，任选一个。
+- 别的工具（Node.js、ffmpeg 等）**不用你装**，下一步让它自己装。
 
-## 2. 拿到模板
-```bash
-git clone https://github.com/GabrielPower1969/onemorecut.git
-cd onemorecut
-npm install
-npm run sample && npm run preview
-```
-打开 `out/demo-preview.mp4`，看到一条带字幕带、信息卡的竖屏小片，就说明装好了。
+## 2. 拿到模板，让它自己装好
+- 下载仓库：点 GitHub 页面上绿色的 **Code → Download ZIP**，解压。（会用 git 的话 `git clone` 也行。）
+- 在这个文件夹里打开 Claude Code / Codex，说：
+
+> 读 AGENTS.md，帮我把环境装好。
+
+- 它会跑 `scripts/setup.sh`：缺什么装什么，最后试着渲染一条示例小片和一张封面。
+- 中途如果弹出要**电脑密码**，输入就行（这是装软件的系统提示，密码不会给它）。
+- 看到 `out/demo-preview.mp4` 是一条竖屏小片，就装好了。
 
 ## 3. 选一个：竖屏、横屏还是都要？
 - **只发小红书 / 抖音 / 视频号 → 竖屏**（不确定就选这个）。

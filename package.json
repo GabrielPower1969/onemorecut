@@ -8,11 +8,12 @@
   "scripts": {
     "sample": "sh scripts/make-sample.sh",
     "studio": "remotion studio demo/src/index.ts --public-dir=demo/public",
-    "preview": "remotion render demo/src/index.ts Demo out/demo-preview.mp4 --public-dir=demo/public --scale=0.5 --crf=28",
-    "render": "remotion render demo/src/index.ts Demo out/demo.mp4 --public-dir=demo/public",
+    "preview": "remotion render demo/src/index.ts Demo out/demo-preview.mp4 --public-dir=demo/public --scale=0.5 --crf=28 --timeout=120000",
+    "render": "remotion render demo/src/index.ts Demo out/demo.mp4 --public-dir=demo/public --timeout=120000",
     "check": "tsc --noEmit -p .",
-    "covers": "for c in 3x4 9x16 16x9; do remotion still demo/src/index.ts Cover-$c out/cover-$c.jpg --public-dir=demo/public; done",
-    "upload-version": "sh scripts/upload-version.sh"
+    "covers": "for c in 3x4 9x16 16x9; do remotion still demo/src/index.ts Cover-$c out/cover-$c.jpg --public-dir=demo/public --timeout=120000; done",
+    "upload-version": "sh scripts/upload-version.sh",
+    "setup": "bash scripts/setup.sh"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",
