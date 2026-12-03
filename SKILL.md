@@ -11,6 +11,7 @@ description: 把演讲 / 汇报录屏或对镜头口播剪成高品质回顾片�
 第一次实战：`3-influence/citanz/annual-review-2026`（CITANZ 基督城 2026）。**直接复制这个仓库当模板**，它的 `CLAUDE.md` 有命令，`docs/STYLE.md` 有风格规则。
 
 ## 流程
+0. **先问一次：竖屏、横屏还是都要？** 默认推荐竖屏（小红书、抖音、视频号一条通吃）；要发 YouTube / B站 / LinkedIn 才加横屏。选项和理由见 `docs/PUBLISH.md` 第 0 节。讲座有幻灯片的竖屏用 `theme/slides.tsx`（人像铺满下半屏，16:9 幻灯片卡在头顶上方，不用角落小窗）。
 1. 看素材：录屏里人像多大（决定小窗还是全屏），谁的画面对应谁的声音，字幕质量。
 2. 参考片只抽关键帧（`-skip_frame nokey`，`fps=1/40`，拼 tile），不整段读。
 3. `tools/asr.py`（Paraformer，本地）出**逐字**时间码，保留口癖。录音不上传。模板仓库的 `.venv`、`node_modules` 都是共用环境 `menv` 的链接；复制成新项目后在 `hours/scripts/media-env/links.txt` 加一行再 `menv link`，不要另装（临时单文件也可直接 `menv asr <文件> --engine paraformer`）。
@@ -18,7 +19,8 @@ description: 把演讲 / 汇报录屏或对镜头口播剪成高品质回顾片�
 5. `build_cut.py` 按能量谷底切，源时间只许向前（断言），绝不重放。→ `verify_cut.py` **每句单独**补静音回听，被标的句子再用 Whisper 复核，两个模型都认定才改（`NUDGE`）。先拿有问题的版本验证校验器。
 6. 写场景：一屏一个想法，元素卡在说到它的那句，用 `L('id')`。先出 contact sheet，修碰撞，再渲染。
 7. 事实进 `docs/SOURCES.md`，A/B/C/D 分级；对不上原始数据的数字不上屏。
-8. 封面按 `citanz-meetup-generator/config/platforms.json` 的尺寸，动态封面最后一帧等于静态版。
+8. 封面用 `theme/cover.tsx`（真实现场照 + 抠出的笑脸 + 两行大斜体字 + 强调色横幅），一次出 5~10 组文案让人挑；3:4、9:16、16:9 三个尺寸一起出（`npm run covers`）。
+9. 发布：标题、共用正文、话题按 `docs/PUBLISH.md` 第 2 节；先 `npm run upload-version` 压成上传版，再一个平台一个平台传。超过 10 MB 用 DevTools 协议写入上传框（第 4 节）。发布前要本人点头；发完把链接写回项目。
 
 ## 竖屏口播的样子（Gabriel 定，2026-12-02，参考一档访谈类频道的截图）
 通用组件在本文件夹 `theme/`；第一次用在 `annual-review-2026` 的 `src/ui/chrome.tsx`、`src/Speaker.tsx`。
@@ -41,3 +43,6 @@ description: 把演讲 / 汇报录屏或对镜头口播剪成高品质回顾片�
 - 没有字幕说明的照片不写日期和活动名。
 - 中文字幕里出现英文词，紧跟全角括号写中文意思，例如 `meetup（线下聚会）`，每个词在片中第一次出现时写（Gabriel，2026-11-10）。
 - 文件名或 JSON 里别用 Whisper 听错的人名；对照幻灯片和名单。
+
+- 字幕里的英文第一次出现时加（中文意思），人名和人人都懂的词（AI、LinkedIn）不加；同一个词后面不再重复（2026-12-03）。
+- 竖屏里放 16:9 画面时，不用横屏那个角落小头像：人像单独放在画面下方，宽至少 420 px，底边不压字幕带（2026-12-03）。

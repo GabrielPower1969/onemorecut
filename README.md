@@ -22,6 +22,9 @@ You record yourself to camera. onemorecut makes it look like a two-camera talk s
 | B-roll | `theme/stage.tsx` `RollView` | An event photo or clip over the speaker for a line or two, muted, with a glass label. Wide group shots become a framed print. |
 | Join card | `theme/stage.tsx` `JoinCard` | Full-frame chapter card over the join of two takes, so the end of a take (a raised hand) is never seen. |
 
+| Slides + speaker | `theme/slides.tsx` `SlideOverSpeaker` | For a talk with slides: speaker fills the lower half, the 16:9 slide is a card above the head (no corner picture-in-picture). |
+| Cover | `theme/cover.tsx` `Cover` | Thumbnail in 3:4, 9:16 and 16:9 from one component: scene photo, cut-out speaker, two huge slanted lines, accent banner. `npm run covers`. |
+
 Colours live in `theme/tokens.ts`: one brand colour and one accent. Change them there and nothing else.
 
 ## Run the demo
@@ -82,3 +85,11 @@ no code or assets from it are included. MIT licence.
 - 讲到活动就切活动照片或视频（静音），两段录像的接缝用章节转场卡盖住。
 - 颜色只在 `theme/tokens.ts` 改。试跑：`npm install && npm run sample && npm run preview`，或 `docker compose up`。
 - 先出半分辨率小样，看过再出全片。
+
+## Vertical, horizontal or both?
+
+Vertical (1080×1920) is the default: one film covers 小红书, 抖音 and 视频号. Add horizontal only for YouTube, B站,
+LinkedIn or a projector. Covers, copy limits, the upload copy (`npm run upload-version`) and per-platform publishing
+notes are in [docs/PUBLISH.md](docs/PUBLISH.md).
+
+<img src="docs/screenshots/covers.jpg" width="640">
