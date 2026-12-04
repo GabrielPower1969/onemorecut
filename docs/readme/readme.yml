@@ -1,0 +1,79 @@
+# readme-kit spec · colours from theme/tokens.ts: blue #008FFE (brand), accent #EE6445, night #0B2A4A
+name: onemorecut
+kicker: Remotion theme + editing playbook
+glyph: "1+"
+tagline: Turn to-camera takes into a vertical film that looks like a two-camera talk show.
+tags: [subtitle band, chapter strip, punch-ins, glass cards, B-roll, join cards, covers]
+colors:
+  primary: "#008FFE"
+  accent: "#EE6445"
+  dark_background: "#071E37"
+
+architecture:
+  title: Your footage in, theme pieces on top, one vertical film out
+  columns:
+    - title: Your footage
+      arrow: feeds
+      items:
+        - {name: take.mp4, note: "16:9 recording of you talking to camera"}
+        - {name: take_alpha.webm, note: "Optional person cut-out (VP9 with alpha)"}
+        - {name: Photos and clips, note: "Event pictures for the B-roll, played muted"}
+        - {name: Subtitles + chapters, note: "Lines with frame times, from your transcript"}
+    - title: The theme (theme/)
+      arrow: renders
+      items:
+        - {name: stage.tsx, note: "Speaker, cameraZoom, Card, RollView, JoinCard", highlight: true}
+        - {name: chrome.tsx, note: "SubBand (subtitles) and ChapterBar"}
+        - {name: slides.tsx · cover.tsx, note: "Talk with slides; thumbnails in 3 sizes"}
+        - {name: tokens.ts, note: "One brand colour and one accent. Change them only here"}
+    - title: What you get
+      items:
+        - {name: out/demo.mp4, note: "1080×1920 for 小红书, 抖音, 视频号", highlight: true}
+        - {name: out/demo-preview.mp4, note: "Half size, fast, to check before the full render"}
+        - {name: out/cover-*.jpg, note: "3:4, 9:16 and 16:9 covers"}
+        - {name: "*-upload.mp4", note: "About 1/4 the size, for slow uploads (npm run upload-version)"}
+  caption: Your composition (see demo/src/Demo.tsx) places the pieces on a timeline; Remotion renders it with headless Chrome.
+
+flow:
+  title: The playbook in SKILL.md, one film start to finish
+  steps:
+    - {title: Record, text: "Talk to camera in one or more takes."}
+    - {title: Transcribe, text: "Locally, with a time for every character."}
+    - {title: Cut, text: "On quiet valleys in the audio. Nothing plays twice."}
+    - {title: Check by ear, text: "Every cut, line by line, before going on."}
+    - {title: Lay out, text: "One idea per screen: card, punch-in, B-roll, join card."}
+    - {title: Preview first, text: "Half size + frames from the risky spots. Full render after a yes."}
+
+stats:
+  title: Small on purpose
+  tiles:
+    - {value: "284", label: "lines of theme code in 7 files"}
+    - {value: "12", label: "React components you can drop in"}
+    - {value: "2", label: "colours to change for your brand"}
+    - {value: "35 s", label: "half-size preview of the 12 s demo, first run"}
+  bars_title: "Lines per theme file"
+  bars:
+    - {label: "stage.tsx (speaker, zoom, cards, B-roll)", value: 119, highlight: true}
+    - {label: "cover.tsx", value: 45}
+    - {label: "chrome.tsx (subtitles, chapters)", value: 43}
+    - {label: "slides.tsx", value: 37}
+    - {label: "subrun.ts", value: 22}
+    - {label: "time.ts", value: 10}
+    - {label: "tokens.ts", value: 8}
+  source: "wc -l theme/*; exported components counted in theme/*.tsx; npm run preview timed on a fresh clone, Apple-silicon Mac, 2026-12-05."
+
+terminal:
+  title: Fresh clone to a rendered preview (tested 2026-12-05)
+  lines:
+    - "$ git clone https://github.com/GabrielPower1969/onemorecut.git && cd onemorecut"
+    - "$ npm install"
+    - "added 245 packages in 3s"
+    - "$ npm run sample"
+    - "demo/public: photo.jpg"
+    - "take.mp4"
+    - "$ npm run preview"
+    - "Downloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell"
+    - "…"
+    - "Rendered 359/360, time remaining: 0s"
+    - "Encoded 360/360"
+    - "+                    out/demo-preview.mp4 371.9 kB"
