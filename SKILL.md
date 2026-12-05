@@ -6,7 +6,7 @@ description: 把演讲 / 汇报录屏或对镜头口播剪成高品质回顾片�
 
 # onemorecut（原 talk-film，2026-12-03 改名并公开）
 
-仓库：https://github.com/GabrielPower1969/onemorecut 。竖屏口播的画面样式在本文件夹 `theme/`（`chrome.tsx` 字幕带和章节条，`stage.tsx` 推拉镜头、玻璃卡、穿插、转场卡），`demo/` 是能直接渲染的示例；新片把 `theme/` 拷过去用，颜色只改 `theme/tokens.ts`。
+仓库：https://github.com/OneMoreGab/onemorecut 。竖屏口播的画面样式在本文件夹 `theme/`（`chrome.tsx` 字幕带和章节条，`stage.tsx` 推拉镜头、玻璃卡、穿插、转场卡），`demo/` 是能直接渲染的示例；新片把 `theme/` 拷过去用，颜色只改 `theme/tokens.ts`。
 
 第一次实战：`3-influence/citanz/annual-review-2026`（CITANZ 基督城 2026）。**直接复制这个仓库当模板**，它的 `CLAUDE.md` 有命令，`docs/STYLE.md` 有风格规则。
 

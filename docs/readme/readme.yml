@@ -65,7 +65,7 @@ stats:
 terminal:
   title: Fresh clone to a rendered preview (tested 2026-12-05)
   lines:
-    - "$ git clone https://github.com/GabrielPower1969/onemore-cut.git && cd onemorecut"
+    - "$ git clone https://github.com/OneMoreGab/onemore-cut.git && cd onemorecut"
     - "$ npm install"
     - "added 245 packages in 3s"
     - "$ npm run sample"

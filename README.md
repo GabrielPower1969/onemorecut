@@ -58,7 +58,7 @@ Colours live in `theme/tokens.ts`: one brand colour (`#008FFE`) and one accent (
 ## 4 · Install
 
 ```bash
-git clone https://github.com/GabrielPower1969/onemore-cut.git && cd onemorecut
+git clone https://github.com/OneMoreGab/onemore-cut.git && cd onemorecut
 npm install
 npm run sample      # stand-in media in demo/public (or drop in your own take.mp4 and photo.jpg)
 npm run preview     # half size, fast: out/demo-preview.mp4
